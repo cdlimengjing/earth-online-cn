@@ -1,8 +1,7 @@
 // 验证"每 100,000"口径：出生卡 odds() + 家庭卡 famReveal() 渲染抽查
 const fs = require("fs");
 const html = fs.readFileSync(__dirname + "/../index.html", "utf8");
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const main = scripts.find((s) => s.includes("function tick()"));
+const main = fs.readFileSync(__dirname + "/../app.js", "utf8");
 function el(id) {
   const e = {
     id, children: [], textContent: "", dataset: {}, style: { setProperty() {} },

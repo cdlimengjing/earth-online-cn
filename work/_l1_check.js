@@ -1,8 +1,7 @@
 // 验证 drawFam 修复：真实跑改后的 index.html 抽签，统计 L1（很困难）家庭的 famInc 分布
 const fs = require("fs");
 const html = fs.readFileSync(__dirname + "/../index.html", "utf8");
-const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-const main = scripts.find((s) => s.includes("function tick()"));
+const main = fs.readFileSync(__dirname + "/../app.js", "utf8");
 function el(id) {
   const e = {
     id, children: [], hidden: false, textContent: "", value: "", checked: false, dataset: {}, style: { setProperty() {} },
